@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>TrashDash الشويفات | Trash pickup من باب البيت، 20$ بالشهر</title>
+  <meta name="description" content="TrashDash بالشويفات: منلمّ الكياس من قدّام باب الشقة 6 أيام بالجمعة بعد الساعة 6 المسا، ومنغسل الدرج مرّتين بالشهر. 20$ بالشهر للشقة، أوّل جمعة ببلاش. Doorstep trash pickup in Choueifat, $20 a month." />
+  <meta name="theme-color" content="#121212" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" href="favicon.png" />
+
+  <!-- Link previews (WhatsApp / Instagram / Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TrashDash الشويفات: حطّ الكيس عالباب، والباقي علينا" />
+  <meta property="og:description" content="Trash pickup من باب البيت، 6 أيام بالجمعة. 20$ بالشهر للشقة، أوّل جمعة ببلاش." />
+  <meta property="og:image" content="https://fnassergit.github.io/trashdash/og-image.png" />
+  <meta property="og:url" content="https://fnassergit.github.io/trashdash/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&family=Lalezar&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#121212',
+            ink2: '#1B1B1B',
+            eco: { DEFAULT: '#22C55E', dark: '#16A34A' },
+            zest: { DEFAULT: '#F97316', dark: '#EA580C' },
+          },
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'Lalezar', 'system-ui', 'sans-serif'],
+            sans: ['Inter', '"Readex Pro"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { -webkit-tap-highlight-color: transparent; }
+    body { font-family: Inter, "Readex Pro", system-ui, sans-serif; }
+    html[lang="ar"] body { font-family: "Readex Pro", Inter, system-ui, sans-serif; }
+    html[lang="ar"] .font-display { font-family: Lalezar, "Bricolage Grotesque", sans-serif; font-weight: 400 !important; letter-spacing: 0 !important; }
+    .brand { font-family: "Bricolage Grotesque", sans-serif !important; font-weight: 800 !important; letter-spacing: -0.02em !important; }
+
+    /* ---------- Reveal on scroll ---------- */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ---------- Buttons ---------- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font-weight: 700;
+           border-radius: 9999px; transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease; }
+    .btn:active { transform: scale(.97); }
+    .btn-wa { background: #22C55E; color: #121212; box-shadow: 0 10px 30px -10px rgba(34,197,94,.7); }
+    .btn-wa:hover { background: #2fd96b; box-shadow: 0 14px 36px -10px rgba(34,197,94,.85); }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #F97316; outline-offset: 3px; }
+    details summary::-webkit-details-marker { display: none; }
+
+    /* ---------- HERO SCENE ANIMATION (8s loop) ---------- */
+    .scene { --T: 8s; }
+    .scene .moto-x { animation: motoX var(--T) infinite; }
+    .scene .moto-y { transform-origin: 522px 368px; animation: motoY var(--T) infinite; }
+    .scene .wheel  { transform-box: fill-box; transform-origin: center; animation: wheel var(--T) infinite; }
+    .scene .arm    { transform-origin: 400px 256px; transform: rotate(55deg); animation: arm var(--T) infinite; }
+    .scene .bx { animation: bagX var(--T) infinite; animation-delay: var(--d, 0s); }
+    .scene .by { animation: bagY var(--T) infinite; animation-delay: var(--d, 0s); }
+    .scene .br { transform-box: fill-box; transform-origin: center; animation: bagR var(--T) infinite; animation-delay: var(--d, 0s); }
+    .scene .ib { opacity: 0; animation: inBed var(--T) infinite; animation-delay: var(--d, 0s); }
+    .scene .stink { animation: stink var(--T) infinite; }
+    .scene .stink path { animation: wiggle 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+    .scene .stink path:nth-child(2) { animation-delay: -.5s; }
+    .scene .stink path:nth-child(3) { animation-delay: -1s; }
+    .scene .fly  { animation: spin 1.1s linear infinite; }
+    .scene .fly.f2 { animation-duration: 1.6s; animation-direction: reverse; }
+    .scene .pop   { opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .scene .whoosh{ animation: whoosh var(--T) infinite; }
+    .scene .vroom { animation: vroom var(--T) infinite; }
+    .scene .bubble{ animation: bubble var(--T) infinite; }
+    .scene .clean { opacity: 0; animation: clean var(--T) infinite; }
+    .scene .spark { opacity: 0; transform-box: fill-box; transform-origin: center; animation: spark var(--T) infinite; animation-delay: var(--d, 0s); }
+    .scene .speed { opacity: 0; animation: speed var(--T) infinite; }
+    .scene .puff  { opacity: 0; transform-box: fill-box; transform-origin: center; animation: puff var(--T) infinite; animation-delay: var(--d, 0s); }
+    .scene .cloud { animation: drift 46s linear infinite; }
+    .scene .cloud.c2 { animation-duration: 64s; animation-delay: -30s; }
+    .scene .blink { transform-box: fill-box; transform-origin: center; animation: blink 4.5s infinite; }
+    @keyframes motoX { 0% { transform: translateX(560px); animation-timing-function: cubic-bezier(.15,.75,.3,1); } 14% { transform: translateX(-12px); animation-timing-function: ease-in-out; } 17% { transform: translateX(5px); } 20%, 54% { transform: translateX(0); animation-timing-function: ease-out; } 58% { transform: translateX(14px); animation-timing-function: cubic-bezier(.6,0,.9,.4); } 72%,100% { transform: translateX(-780px); } }
+    @keyframes motoY { 0%, 13% { transform: translateY(0) rotate(0); } 15% { transform: translateY(-9px) rotate(1.5deg); } 18% { transform: translateY(0) rotate(0); } 20% { transform: translateY(-3px); } 22%, 54% { transform: translateY(0); } 55% { transform: translateY(-2px); } 56% { transform: translateY(1px); } 57% { transform: translateY(-2px); } 58% { transform: translateY(0) rotate(0); } 62% { transform: translateY(0) rotate(-6deg); } 67%,100% { transform: translateY(0) rotate(0); } }
+    @keyframes wheel { 0% { transform: rotate(0); animation-timing-function: cubic-bezier(.15,.75,.3,1); } 14% { transform: rotate(-1080deg); } 20%, 56% { transform: rotate(-1120deg); animation-timing-function: cubic-bezier(.6,0,.9,.4); } 72%,100% { transform: rotate(-3000deg); } }
+    @keyframes arm { 0%, 18% { transform: rotate(55deg); } 21% { transform: rotate(80deg); } 25% { transform: rotate(-150deg); } 28% { transform: rotate(80deg); } 31% { transform: rotate(-150deg); } 34% { transform: rotate(80deg); } 37%, 48% { transform: rotate(-165deg); } 42% { transform: rotate(-135deg); } 53%,100% { transform: rotate(55deg); } }
+    @keyframes bagX { 0%, 24% { transform: translateX(0); opacity: 1; } 36% { transform: translateX(var(--dx)); opacity: 1; } 36.5%, 86% { transform: translateX(var(--dx)); opacity: 0; } 86.5% { transform: translateX(0); opacity: 0; } 88%, 100% { transform: translateX(0); opacity: 1; } }
+    @keyframes bagY { 0%, 22% { transform: translateY(0); } 24% { transform: translateY(3px); animation-timing-function: cubic-bezier(.2,.7,.4,1); } 30% { transform: translateY(-150px); animation-timing-function: cubic-bezier(.6,0,.8,.35); } 36%, 86% { transform: translateY(var(--dy)); } 86.5% { transform: translateY(-70px); animation-timing-function: ease-in; } 90% { transform: translateY(0); } 92% { transform: translateY(-7px); } 94%, 100% { transform: translateY(0); } }
+    @keyframes bagR { 0%, 24% { transform: rotate(0); } 36%, 86% { transform: rotate(-360deg); } 86.5%,100% { transform: rotate(0); } }
+    @keyframes inBed { 0%, 35.9% { opacity: 0; } 36%, 84% { opacity: 1; } 84.1%,100% { opacity: 0; } }
+    @keyframes stink { 0%, 22% { opacity: 1; } 28%, 88% { opacity: 0; } 96%,100% { opacity: 1; } }
+    @keyframes wiggle { 0%,100% { transform: translateY(0) skewX(0); opacity: .9; } 50% { transform: translateY(-5px) skewX(8deg); opacity: .4; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes whoosh { 0%, 24% { opacity: 0; transform: scale(.3) rotate(-14deg); } 27% { opacity: 1; transform: scale(1.18) rotate(-6deg); } 30%, 44% { opacity: 1; transform: scale(1) rotate(-6deg); } 48%,100% { opacity: 0; transform: scale(.6) rotate(-6deg); } }
+    @keyframes vroom { 0%, 56% { opacity: 0; transform: scale(.3) rotate(10deg); } 59% { opacity: 1; transform: scale(1.15) rotate(6deg); } 62%, 68% { opacity: 1; transform: scale(1) rotate(6deg); } 72%,100% { opacity: 0; transform: scale(.7) rotate(6deg); } }
+    @keyframes bubble { 0% { opacity: 0; transform: translateY(8px) scale(.9); } 3%, 15% { opacity: 1; transform: translateY(0) scale(1); } 19%,100% { opacity: 0; transform: translateY(-6px) scale(.96); } }
+    @keyframes clean { 0%, 72% { opacity: 0; transform: translateY(8px); } 76%, 86% { opacity: 1; transform: translateY(0); } 90%,100% { opacity: 0; transform: translateY(0); } }
+    @keyframes spark { 0%, 70% { opacity: 0; transform: scale(0) rotate(0); } 74% { opacity: 1; transform: scale(1.25) rotate(45deg); } 78% { opacity: 1; transform: scale(.8) rotate(90deg); } 82% { opacity: 1; transform: scale(1.1) rotate(135deg); } 88%,100% { opacity: 0; transform: scale(0) rotate(180deg); } }
+    @keyframes speed { 0% { opacity: .9; } 13% { opacity: 0; } 57% { opacity: 0; } 60%, 70% { opacity: .9; } 74%,100% { opacity: 0; } }
+    @keyframes puff { 0%, 57% { opacity: 0; transform: scale(.3); } 60% { opacity: .8; transform: scale(1); } 70%,100% { opacity: 0; transform: scale(2) translateX(10px); } }
+    @keyframes drift { from { transform: translateX(-160px); } to { transform: translateX(760px); } }
+    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+    @media (prefers-reduced-motion: reduce) {
+      .scene * { animation: none !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-ink text-white antialiased selection:bg-eco selection:text-ink pb-[calc(84px+env(safe-area-inset-bottom))] md:pb-0">
+
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path fill="currentColor" d="M8.2 14.6 3.9 10.3l1.4-1.4 2.9 2.9 6.5-6.5 1.4 1.4z"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="9" fill="#22C55E"/>
+      <path d="M13 11.5c-3.4.6-5 3.8-4.6 7.2.3 2.6 2.1 4.3 5.6 4.3s5.3-1.7 5.6-4.3c.4-3.4-1.2-6.6-4.6-7.2l1.4-2.8h-4.8z" fill="#121212"/>
+      <path d="M21.5 14h6M22.5 18h5M21.5 22h6" stroke="#121212" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-stairs" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 20h4v-4h4v-4h4V8h4V4h2"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></g></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M3 8v8l9 4 9-4V8M12 12v8"/></g></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></g></symbol>
+  </svg>
+
+  <!-- ============ NAV ============ -->
+  <header class="sticky top-0 z-40 bg-ink/80 backdrop-blur-xl border-b border-white/5 pt-[env(safe-area-inset-top)]">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between gap-3 px-4 sm:px-6 h-16">
+      <a href="#top" class="flex items-center gap-2.5" aria-label="TrashDash">
+        <svg class="w-9 h-9"><use href="#i-logo"/></svg>
+        <span dir="ltr" class="brand text-xl">Trash<span class="text-eco">Dash</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/70">
+        <a href="#how" class="hover:text-white transition" data-i="nav_how"></a>
+        <a href="#plans" class="hover:text-white transition" data-i="nav_plans"></a>
+        <a href="#faq" class="hover:text-white transition" data-i="nav_faq"></a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="lang" type="button" class="btn text-sm px-3.5 py-2.5 border border-white/15 bg-white/5 hover:bg-white/10" aria-label="Switch language"></button>
+        <a data-wa href="#" class="btn btn-wa text-sm px-4 py-2.5">
+          <svg class="w-4 h-4"><use href="#i-wa"/></svg><span data-i="cta_short"></span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-eco/20 blur-[120px]"></div>
+      <div class="pointer-events-none absolute top-1/2 -left-40 w-[380px] h-[380px] rounded-full bg-zest/10 blur-[110px]"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-14 md:pt-16 md:pb-24 grid md:grid-cols-2 gap-10 md:gap-12 items-center">
+        <div>
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/80">
+            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-eco opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-eco"></span></span>
+            <span data-i="badge"></span>
+          </span>
+
+          <h1 class="mt-5 font-display font-extrabold tracking-tight leading-[1.05] text-[2.9rem] sm:text-6xl lg:text-7xl">
+            <span data-i="h1a"></span><br />
+            <span class="relative inline-block text-eco"><span data-i="h1b"></span>
+              <svg class="absolute left-0 -bottom-2 w-full h-3" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 80 2, 180 2, 298 7" stroke="#F97316" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+            </span>
+          </h1>
+
+          <p class="mt-6 text-lg text-white/75 max-w-xl leading-relaxed" data-i="lead"></p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a data-wa href="#" class="btn btn-wa px-7 py-4 text-base">
+              <svg class="w-5 h-5"><use href="#i-wa"/></svg> <span data-i="cta_main"></span>
+            </a>
+            <a href="#plans" class="btn px-7 py-4 text-base border border-white/15 bg-white/5 hover:bg-white/10">
+              <span data-i="cta_plans"></span> <span aria-hidden="true" class="rtl:rotate-180">→</span>
+            </a>
+          </div>
+
+          <ul class="mt-8 grid grid-cols-3 gap-2 text-[11px] sm:text-xs font-semibold text-white/75">
+            <li class="rounded-2xl bg-white/5 border border-white/5 px-3 py-3"><svg class="w-5 h-5 mb-1.5 text-eco"><use href="#i-clock"/></svg><span data-i="chip1"></span></li>
+            <li class="rounded-2xl bg-white/5 border border-white/5 px-3 py-3"><svg class="w-5 h-5 mb-1.5 text-eco"><use href="#i-stairs"/></svg><span data-i="chip2"></span></li>
+            <li class="rounded-2xl bg-white/5 border border-white/5 px-3 py-3"><svg class="w-5 h-5 mb-1.5 text-eco"><use href="#i-cash"/></svg><span data-i="chip3"></span></li>
+          </ul>
+        </div>
+
+        <!-- HERO ANIMATION -->
+        <div class="relative" dir="ltr">
+          <div class="absolute -inset-3 rounded-[2.2rem] bg-gradient-to-tr from-eco/30 via-transparent to-zest/30 blur-2xl opacity-60"></div>
+          <div class="relative rounded-[2rem] overflow-hidden border border-white/10 shadow-2xl shadow-black/60">
+            <svg class="scene block w-full h-auto" viewBox="0 0 640 400" role="img" data-i-aria="scene_aria">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#173322"/>
+                  <stop offset="1" stop-color="#121212"/>
+                </linearGradient>
+                <pattern id="tiles" width="40" height="400" patternUnits="userSpaceOnUse">
+                  <rect width="40" height="400" fill="#B9B9B9"/>
+                  <path d="M0 0V400" stroke="#9C9C9C" stroke-width="2"/>
+                </pattern>
+                <g id="bag">
+                  <path d="M-16 14 C-23 2 -17 -11 -6 -14 L6 -14 C17 -11 23 2 16 14 Q0 19 -16 14Z" fill="currentColor"/>
+                  <path d="M-6 -14 L-11 -25 L-2 -19 L2 -19 L11 -25 L6 -14Z" fill="currentColor"/>
+                  <path d="M-9 -6 C-12 0 -11 6 -9 10" stroke="#fff" stroke-opacity=".18" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <path d="M-6 -14 Q0 -11 6 -14" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/>
+                </g>
+                <path id="star4" d="M0 -9 L2.2 -2.2 L9 0 L2.2 2.2 L0 9 L-2.2 2.2 L-9 0 L-2.2 -2.2Z"/>
+              </defs>
+
+              <!-- Sky, sun, mountains, clouds -->
+              <rect width="640" height="400" fill="url(#sky)"/>
+              <circle cx="520" cy="96" r="48" fill="#F97316" opacity=".85"/>
+              <circle cx="520" cy="96" r="70" fill="#F97316" opacity=".12"/>
+              <path d="M0 236 L70 182 L140 214 L232 150 L322 206 L410 164 L508 214 L590 176 L640 196 L640 300 L0 300Z" fill="#1E3A2A" opacity=".75"/>
+              <g class="cloud"><path d="M0 60 q10 -16 28 -8 q10 -14 28 -2 q16 0 14 12 Z" fill="#fff" opacity=".08"/></g>
+              <g class="cloud c2"><path d="M0 118 q12 -18 32 -9 q12 -15 32 -2 q18 0 16 13 Z" fill="#fff" opacity=".06"/></g>
+
+              <!-- Utility pole + Lebanese generator-wire spaghetti -->
+              <rect x="608" y="112" width="7" height="204" fill="#3F3F46"/>
+              <rect x="596" y="122" width="31" height="5" rx="2" fill="#3F3F46"/>
+              <path d="M210 108 Q410 176 600 124" stroke="#0B0B0B" stroke-width="2" fill="none"/>
+              <path d="M210 116 Q400 196 612 128" stroke="#0B0B0B" stroke-width="2" fill="none"/>
+              <path d="M210 124 Q330 170 380 160 q12 -6 4 -14 q-10 -6 -12 6 Q420 190 620 126" stroke="#0B0B0B" stroke-width="2" fill="none"/>
+
+              <!-- Building -->
+              <g>
+                <rect x="48" y="66" width="24" height="26" rx="5" fill="#1F2937"/>
+                <rect x="54" y="62" width="12" height="6" rx="2" fill="#374151"/>
+                <rect x="80" y="70" width="20" height="22" rx="4" fill="#3B82F6"/>
+                <path d="M170 90 l6 -14" stroke="#9CA3AF" stroke-width="3"/>
+                <ellipse cx="180" cy="72" rx="12" ry="7" transform="rotate(-30 180 72)" fill="#E5E7EB"/>
+                <rect x="24" y="90" width="192" height="10" rx="2" fill="#D6C3A5"/>
+                <rect x="30" y="98" width="180" height="202" fill="#EADBC4"/>
+                <rect x="30" y="98" width="180" height="6" fill="#000" opacity=".08"/>
+
+                <!-- Windows -->
+                <g>
+                  <rect x="46" y="110" width="34" height="28" rx="3" fill="#FDE68A"/>
+                  <rect x="103" y="110" width="34" height="28" rx="3" fill="#334155"/>
+                  <rect x="160" y="110" width="34" height="28" rx="3" fill="#334155"/>
+                  <rect x="46" y="152" width="34" height="28" rx="3" fill="#334155"/>
+                  <rect x="103" y="152" width="34" height="28" rx="3" fill="#334155"/>
+                  <rect x="160" y="152" width="34" height="28" rx="3" fill="#FDE68A"/>
+                  <rect x="46" y="194" width="34" height="28" rx="3" fill="#334155"/>
+                  <rect x="103" y="194" width="34" height="28" rx="3" fill="#FDE68A"/>
+                  <rect x="160" y="194" width="34" height="28" rx="3" fill="#334155"/>
+                  <path d="M108 156 l10 -0 M163 114 l12 0 M49 198 l12 0" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M63 110v28 M120 194v28 M177 152v28" stroke="#EADBC4" stroke-width="2"/>
+                </g>
+                <!-- Balconies -->
+                <rect x="40" y="138" width="46" height="5" rx="1" fill="#9CA3AF"/>
+                <rect x="154" y="180" width="46" height="5" rx="1" fill="#9CA3AF"/>
+                <rect x="97" y="222" width="46" height="5" rx="1" fill="#9CA3AF"/>
+                <!-- Laundry line -->
+                <path d="M44 146 Q63 152 82 146" stroke="#555" stroke-width="1" fill="none"/>
+                <rect x="50" y="148" width="7" height="9" fill="#F97316"/>
+                <rect x="61" y="150" width="6" height="8" fill="#22C55E"/>
+                <rect x="71" y="148" width="7" height="10" fill="#60A5FA"/>
+                <!-- Plant -->
+                <rect x="186" y="172" width="10" height="8" fill="#B45309"/>
+                <circle cx="191" cy="168" r="7" fill="#16A34A"/>
+                <!-- AC units -->
+                <rect x="198" y="114" width="22" height="15" rx="2" fill="#F5F5F5" stroke="#D4D4D4"/>
+                <circle cx="212" cy="121.5" r="4.5" fill="none" stroke="#A3A3A3" stroke-width="1.5"/>
+                <rect x="198" y="198" width="22" height="15" rx="2" fill="#F5F5F5" stroke="#D4D4D4"/>
+                <circle cx="212" cy="205.5" r="4.5" fill="none" stroke="#A3A3A3" stroke-width="1.5"/>
+                <!-- Ground floor -->
+                <rect x="98" y="242" width="44" height="7" rx="2" fill="#22C55E"/>
+                <rect x="104" y="249" width="32" height="51" rx="2" fill="#7C4A2D"/>
+                <circle cx="130" cy="276" r="2" fill="#FDE68A"/>
+                <rect x="44" y="252" width="40" height="34" rx="3" fill="#2A2A2A"/>
+                <!-- cat in the window -->
+                <path d="M54 286 v-14 l3 -6 l3 5 h6 l3 -5 l3 6 v14Z" fill="#0E0E0E"/>
+                <g class="blink"><ellipse cx="60" cy="275" rx="1.8" ry="2.2" fill="#FACC15"/><ellipse cx="67" cy="275" rx="1.8" ry="2.2" fill="#FACC15"/></g>
+                <rect x="156" y="252" width="40" height="34" rx="3" fill="#334155"/>
+              </g>
+
+              <!-- Sidewalk + road -->
+              <rect x="0" y="300" width="640" height="16" fill="url(#tiles)"/>
+              <rect x="0" y="314" width="640" height="6" fill="#E5E5E5"/>
+              <rect x="0" y="320" width="640" height="80" fill="#1C1C1C"/>
+              <path d="M0 386 H640" stroke="#3A3A3A" stroke-width="4" stroke-dasharray="26 20"/>
+
+              <!-- "15 min away" WhatsApp ping -->
+              <g transform="translate(226 22)">
+                <g class="pop bubble">
+                  <rect width="196" height="44" rx="14" fill="#fff"/>
+                  <path d="M20 44 l-6 10 l16 -10Z" fill="#fff"/>
+                  <circle cx="22" cy="22" r="12" fill="#22C55E"/>
+                  <text x="22" y="27" text-anchor="middle" font-size="13">🛺</text>
+                  <text x="42" y="19" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#121212" data-i="bubble1"></text>
+                  <text x="42" y="34" font-family="Inter, sans-serif" font-size="9.5" fill="#555" data-i="bubble2"></text>
+                </g>
+              </g>
+
+              <!-- Stink lines + flies -->
+              <g class="stink" stroke="#A3E635" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".9">
+                <path d="M238 250 q-6 -8 0 -16 q6 -8 0 -16"/>
+                <path d="M262 246 q-6 -8 0 -16 q6 -8 0 -16"/>
+                <path d="M286 250 q-6 -8 0 -16 q6 -8 0 -16"/>
+                <g transform="translate(262 240)"><g class="fly"><circle cx="26" cy="0" r="2.2" fill="#121212" stroke="none"/><ellipse cx="26" cy="-3" rx="2.5" ry="1.4" fill="#fff" opacity=".7" stroke="none"/></g></g>
+                <g transform="translate(250 258)"><g class="fly f2"><circle cx="0" cy="-22" r="2" fill="#121212" stroke="none"/><ellipse cx="0" cy="-25" rx="2.3" ry="1.2" fill="#fff" opacity=".7" stroke="none"/></g></g>
+              </g>
+
+              <!-- Trash bags (ground → flight) -->
+              <g transform="translate(232 284)"><g class="bx" style="--dx:226px;--dy:-12px;--d:.96s"><g class="by"><g class="br"><use href="#bag" style="color:#262626"/></g></g></g></g>
+              <g transform="translate(260 286)"><g class="bx" style="--dx:230px;--dy:-16px;--d:.48s"><g class="by"><g class="br"><use href="#bag" style="color:#1E3A2A"/></g></g></g></g>
+              <g transform="translate(288 284)"><g class="bx" style="--dx:234px;--dy:-12px;--d:0s"><g class="by"><g class="br"><use href="#bag" style="color:#3F3F46"/></g></g></g></g>
+
+              <!-- Sparkles on the clean sidewalk -->
+              <use href="#star4" class="spark" x="236" y="290" fill="#FDE047" style="--d:0s"/>
+              <use href="#star4" class="spark" x="270" y="276" fill="#fff" style="--d:.2s"/>
+              <use href="#star4" class="spark" x="300" y="292" fill="#22C55E" style="--d:.4s"/>
+              <g class="clean">
+                <rect x="208" y="246" width="104" height="26" rx="13" fill="#22C55E"/>
+                <text x="260" y="263.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#121212" data-i="clean"></text>
+              </g>
+
+              <!-- Dust puffs on exit (stay in place) -->
+              <circle class="puff" cx="582" cy="356" r="9" fill="#9CA3AF" style="--d:0s"/>
+              <circle class="puff" cx="600" cy="348" r="7" fill="#9CA3AF" style="--d:.15s"/>
+              <circle class="puff" cx="566" cy="362" r="6" fill="#9CA3AF" style="--d:.3s"/>
+
+              <!-- ===== THE MOTO ===== -->
+              <g class="moto-x">
+                <ellipse cx="455" cy="370" rx="128" ry="6" fill="#000" opacity=".45"/>
+                <g class="speed" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9">
+                  <path d="M584 266 H640"/><path d="M590 296 H632"/><path d="M584 326 H640"/>
+                </g>
+                <g class="moto-y">
+                  <!-- headlight beam -->
+                  <polygon points="334,296 262,282 262,322 334,306" fill="#FEF08A" opacity=".14"/>
+
+                  <!-- bags inside the bed (appear as each lands) -->
+                  <use href="#bag" x="458" y="272" class="ib" style="color:#262626;--d:.96s"/>
+                  <use href="#bag" x="490" y="270" class="ib" style="color:#1E3A2A;--d:.48s"/>
+                  <use href="#bag" x="522" y="272" class="ib" style="color:#3F3F46;--d:0s"/>
+
+                  <!-- chassis -->
+                  <rect x="345" y="330" width="228" height="9" rx="4" fill="#2A2A2A"/>
+                  <!-- cargo bed -->
+                  <rect x="420" y="280" width="152" height="54" rx="7" fill="#22C55E"/>
+                  <rect x="416" y="275" width="160" height="9" rx="4" fill="#16A34A"/>
+                  <rect x="420" y="322" width="152" height="5" fill="#F97316"/>
+                  <text x="496" y="309" text-anchor="middle" font-family="'Bricolage Grotesque', Inter, sans-serif" font-size="22" font-weight="800" fill="#121212">TrashDash</text>
+                  <text x="496" y="319" text-anchor="middle" font-family="Inter, sans-serif" font-size="7" font-weight="700" letter-spacing="1.5" fill="#121212" opacity=".7">GONE IN A DASH</text>
+                  <rect x="568" y="290" width="6" height="11" rx="2" fill="#EF4444"/>
+
+                  <!-- fork + front fairing -->
+                  <path d="M360 350 L368 262" stroke="#374151" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M334 334 C328 312 336 292 352 284 L372 282 L374 334Z" fill="#F97316"/>
+                  <circle cx="340" cy="301" r="6" fill="#FEF08A"/>
+                  <!-- body + seat -->
+                  <path d="M370 336 L370 300 Q372 292 382 292 L420 292 L420 336Z" fill="#F5F5F5"/>
+                  <rect x="382" y="286" width="38" height="8" rx="4" fill="#121212"/>
+                  <!-- handlebar -->
+                  <path d="M360 259 L376 256" stroke="#121212" stroke-width="4" stroke-linecap="round"/>
+
+                  <!-- driver -->
+                  <polyline points="396,290 374,300 372,328" fill="none" stroke="#1F2937" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <ellipse cx="368" cy="331" rx="8" ry="4" fill="#121212"/>
+                  <rect x="386" y="248" width="22" height="44" rx="10" fill="#F97316"/>
+                  <path d="M387 270 H407" stroke="#fff" stroke-width="3" opacity=".85"/>
+                  <circle cx="396" cy="236" r="12" fill="#C68B59"/>
+                  <path d="M382 235 a14 14 0 0 1 28 0Z" fill="#22C55E"/>
+                  <path d="M383 235 h-9 a2 2 0 0 0 1 3 h8Z" fill="#16A34A"/>
+                  <circle cx="389" cy="238" r="1.7" fill="#121212"/>
+                  <path d="M383 242 q4 -2.5 8 0 q-4 2 -8 0Z" fill="#3B2314"/>
+                  <path d="M385 246 q3 2 6 0" stroke="#121212" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+                  <circle cx="398" cy="242" r="2.4" fill="#F87171" opacity=".45"/>
+                  <!-- steering arm -->
+                  <path d="M394 256 L368 259" stroke="#EA580C" stroke-width="7" stroke-linecap="round"/>
+                  <circle cx="366" cy="259" r="3.6" fill="#C68B59"/>
+                  <!-- tossing arm -->
+                  <g class="arm">
+                    <path d="M400 256 V286" stroke="#EA580C" stroke-width="7" stroke-linecap="round"/>
+                    <circle cx="400" cy="289" r="4" fill="#C68B59"/>
+                  </g>
+
+                  <!-- wheels -->
+                  <path d="M496 350 a26 26 0 0 1 52 0" stroke="#121212" stroke-width="5" fill="none"/>
+                  <g transform="translate(522 350)">
+                    <g class="wheel">
+                      <circle r="18" fill="#121212"/><circle r="9" fill="#6B7280"/>
+                      <path d="M0 -9 V9 M-9 0 H9" stroke="#121212" stroke-width="2.5"/><circle r="2.5" fill="#E5E7EB"/>
+                    </g>
+                  </g>
+                  <g transform="translate(360 350)">
+                    <g class="wheel">
+                      <circle r="17" fill="#121212"/><circle r="8.5" fill="#6B7280"/>
+                      <path d="M0 -8.5 V8.5 M-8.5 0 H8.5" stroke="#121212" stroke-width="2.5"/><circle r="2.5" fill="#E5E7EB"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Landing sparkles in the bed (peak ≈ 40%) -->
+              <use href="#star4" class="spark" x="446" y="246" fill="#FDE047" style="--d:-2.72s"/>
+              <use href="#star4" class="spark" x="540" y="240" fill="#fff" style="--d:-2.4s"/>
+              <use href="#star4" class="spark" x="500" y="226" fill="#FDE047" style="--d:-2.1s"/>
+
+              <!-- WHOOSH! -->
+              <g transform="translate(318 186)">
+                <g class="pop whoosh">
+                  <path d="M0 -38 L14 -22 L38 -30 L30 -8 L54 0 L30 10 L38 32 L14 22 L0 40 L-12 22 L-38 32 L-30 10 L-56 0 L-30 -8 L-38 -30 L-12 -22Z" fill="#F97316" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+                  <text x="0" y="7" text-anchor="middle" font-family="'Bricolage Grotesque', Inter, sans-serif" font-size="17" font-weight="800" fill="#121212">WHOOSH!</text>
+                </g>
+              </g>
+              <!-- VROOM! -->
+              <g transform="translate(578 236)">
+                <g class="pop vroom">
+                  <rect x="-46" y="-17" width="92" height="34" rx="9" fill="#22C55E" stroke="#121212" stroke-width="3"/>
+                  <text x="0" y="7" text-anchor="middle" font-family="'Bricolage Grotesque', Inter, sans-serif" font-size="19" font-weight="800" fill="#121212">VROOM!</text>
+                </g>
+              </g>
+
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how" class="bg-white text-ink rounded-t-[2.5rem] scroll-mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+        <div class="max-w-2xl reveal">
+          <p class="text-sm font-bold text-eco-dark" data-i="how_kicker"></p>
+          <h2 class="mt-2 font-display text-4xl sm:text-5xl font-extrabold tracking-tight" data-i="how_h2"></h2>
+          <p class="mt-3 text-lg text-neutral-600" data-i="how_sub"></p>
+        </div>
+
+        <ol class="mt-10 grid gap-4 md:grid-cols-3">
+          <li class="reveal relative rounded-3xl bg-neutral-50 border border-neutral-200 p-6">
+            <div class="flex items-center justify-between">
+              <span class="grid place-items-center w-14 h-14 rounded-2xl bg-ink text-eco"><svg class="w-7 h-7"><use href="#i-wa"/></svg></span>
+              <span class="font-display text-6xl font-extrabold text-neutral-200">1</span>
+            </div>
+            <h3 class="mt-5 font-display text-2xl font-extrabold" data-i="s1_h"></h3>
+            <p class="mt-1.5 text-neutral-600" data-i="s1_p"></p>
+          </li>
+          <li class="reveal relative rounded-3xl bg-neutral-50 border border-neutral-200 p-6" style="transition-delay:.08s">
+            <div class="flex items-center justify-between">
+              <span class="grid place-items-center w-14 h-14 rounded-2xl bg-eco text-ink"><svg class="w-7 h-7"><use href="#i-clock"/></svg></span>
+              <span class="font-display text-6xl font-extrabold text-neutral-200">2</span>
+            </div>
+            <h3 class="mt-5 font-display text-2xl font-extrabold" data-i="s2_h"></h3>
+            <p class="mt-1.5 text-neutral-600" data-i="s2_p"></p>
+          </li>
+          <li class="reveal relative rounded-3xl bg-neutral-50 border border-neutral-200 p-6" style="transition-delay:.16s">
+            <div class="flex items-center justify-between">
+              <span class="grid place-items-center w-14 h-14 rounded-2xl bg-zest text-ink"><svg class="w-7 h-7"><use href="#i-stairs"/></svg></span>
+              <span class="font-display text-6xl font-extrabold text-neutral-200">3</span>
+            </div>
+            <h3 class="mt-5 font-display text-2xl font-extrabold" data-i="s3_h"></h3>
+            <p class="mt-1.5 text-neutral-600" data-i="s3_p"></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section id="plans" class="bg-white scroll-mt-16">
+      <div class="bg-ink rounded-t-[2.5rem]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+          <div class="text-center max-w-2xl mx-auto reveal">
+            <p class="text-sm font-bold text-eco" data-i="plans_kicker"></p>
+            <h2 class="mt-2 font-display text-4xl sm:text-5xl font-extrabold tracking-tight" data-i="plans_h2"></h2>
+            <p class="mt-3 text-lg text-white/65" data-i="plans_sub"></p>
+          </div>
+
+          <div class="mt-12 grid gap-5 lg:grid-cols-5 items-stretch">
+            <!-- Main plan -->
+            <article class="reveal relative lg:col-span-3 flex flex-col rounded-3xl bg-eco text-ink p-7 sm:p-9 shadow-[0_30px_80px_-20px_rgba(34,197,94,.55)]">
+              <span class="absolute -top-3.5 start-7 rounded-full bg-zest text-ink text-xs font-extrabold px-3.5 py-1.5 shadow-lg" data-i="free_week"></span>
+              <h3 class="font-display text-3xl font-extrabold" data-i="main_h"></h3>
+              <p class="mt-1 text-ink/75" data-i="main_sub"></p>
+              <p class="mt-6 flex items-end gap-2"><span dir="ltr" class="brand text-6xl">$20</span><span class="pb-2 text-ink/70 font-semibold" data-i="per_month"></span></p>
+              <ul class="mt-6 grid sm:grid-cols-2 gap-3 font-medium flex-1">
+                <li class="flex gap-3"><svg class="w-5 h-5 shrink-0"><use href="#i-check"/></svg><span data-i="m1"></span></li>
+                <li class="flex gap-3"><svg class="w-5 h-5 shrink-0"><use href="#i-check"/></svg><span data-i="m2"></span></li>
+                <li class="flex gap-3"><svg class="w-5 h-5 shrink-0"><use href="#i-check"/></svg><span data-i="m3"></span></li>
+                <li class="flex gap-3"><svg class="w-5 h-5 shrink-0"><use href="#i-check"/></svg><span data-i="m4"></span></li>
+              </ul>
+              <a data-wa data-msg="plan" href="#" class="btn mt-8 w-full py-4 bg-ink text-white hover:bg-black">
+                <svg class="w-5 h-5 text-eco"><use href="#i-wa"/></svg> <span data-i="cta_main"></span>
+              </a>
+            </article>
+
+            <!-- Extras -->
+            <div class="lg:col-span-2 grid gap-4">
+              <article class="reveal flex gap-4 rounded-3xl bg-ink2 border border-white/10 p-6">
+                <span class="grid place-items-center w-12 h-12 shrink-0 rounded-2xl bg-zest text-ink"><svg class="w-6 h-6"><use href="#i-box"/></svg></span>
+                <div class="min-w-0">
+                  <h3 class="font-display text-xl font-extrabold" data-i="x1_h"></h3>
+                  <p class="mt-1 text-sm text-white/70" data-i="x1_p"></p>
+                  <a data-wa data-msg="junk" href="#" class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-eco hover:underline"><span data-i="ask_price"></span></a>
+                </div>
+              </article>
+              <article class="reveal flex gap-4 rounded-3xl bg-ink2 border border-white/10 p-6" style="transition-delay:.08s">
+                <span class="grid place-items-center w-12 h-12 shrink-0 rounded-2xl bg-white text-ink"><svg class="w-6 h-6"><use href="#i-stairs"/></svg></span>
+                <div class="min-w-0">
+                  <h3 class="font-display text-xl font-extrabold" data-i="x2_h"></h3>
+                  <p class="mt-1 text-sm text-white/70" data-i="x2_p"></p>
+                  <a data-wa data-msg="stairs" href="#" class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-eco hover:underline"><span data-i="ask_price"></span></a>
+                </div>
+              </article>
+              <article class="reveal flex gap-4 rounded-3xl bg-ink2 border border-white/10 p-6" style="transition-delay:.16s">
+                <span class="grid place-items-center w-12 h-12 shrink-0 rounded-2xl bg-eco text-ink"><svg class="w-6 h-6"><use href="#i-building"/></svg></span>
+                <div class="min-w-0">
+                  <h3 class="font-display text-xl font-extrabold" data-i="x3_h"></h3>
+                  <p class="mt-1 text-sm text-white/70" data-i="x3_p"></p>
+                  <a data-wa data-msg="building" href="#" class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-eco hover:underline"><span data-i="ask_price"></span></a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="mt-10 flex justify-center reveal">
+            <span class="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-2xl border border-zest/40 bg-zest/10 px-4 py-3 text-sm text-center text-white/90">
+              <svg class="w-5 h-5 text-zest"><use href="#i-cash"/></svg>
+              <span data-i="pay"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AREA ============ -->
+    <section class="bg-ink">
+      <div class="bg-neutral-100 text-ink rounded-t-[2.5rem]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 grid md:grid-cols-2 gap-8 items-center">
+          <div class="reveal">
+            <p class="text-sm font-bold text-zest-dark" data-i="area_kicker"></p>
+            <h2 class="mt-2 font-display text-4xl sm:text-5xl font-extrabold tracking-tight" data-i="area_h2"></h2>
+            <p class="mt-3 text-lg text-neutral-600" data-i="area_p"></p>
+            <a data-wa data-msg="area" href="#" class="btn mt-6 px-6 py-3.5 text-sm bg-ink text-white hover:bg-black">
+              <svg class="w-4 h-4 text-eco"><use href="#i-wa"/></svg> <span data-i="area_cta"></span>
+            </a>
+          </div>
+          <div class="reveal rounded-3xl bg-white border border-neutral-200 p-7 flex items-center gap-5">
+            <span class="grid place-items-center w-16 h-16 shrink-0 rounded-2xl bg-eco text-ink"><svg class="w-8 h-8"><use href="#i-pin"/></svg></span>
+            <div>
+              <div class="font-display text-3xl font-extrabold" data-i="area_name"></div>
+              <div class="text-neutral-600" data-i="area_hours"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" class="bg-neutral-100 scroll-mt-16">
+      <div class="bg-white text-ink rounded-t-[2.5rem]">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight reveal" data-i="faq_h2"></h2>
+          <div id="faqList" class="mt-8 divide-y divide-neutral-200 border-y border-neutral-200"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FINAL CTA ============ -->
+    <section class="bg-white">
+      <div class="bg-eco text-ink rounded-t-[2.5rem]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 text-center reveal">
+          <h2 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight" data-i="final_h2"></h2>
+          <p class="mt-3 text-lg text-ink/75" data-i="final_p"></p>
+          <a data-wa href="#" class="btn mt-8 px-8 py-4 text-base bg-ink text-white hover:bg-black shadow-xl">
+            <svg class="w-5 h-5 text-eco"><use href="#i-wa"/></svg> <span data-i="cta_main"></span>
+          </a>
+          <p class="mt-4 text-sm font-semibold text-ink/75"><span data-i="or_call"></span> <a href="tel:+96179423951" dir="ltr" class="underline">+961 79 423 951</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-ink border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row gap-4 items-center justify-between text-sm text-white/55">
+      <div class="flex items-center gap-2">
+        <svg class="w-7 h-7"><use href="#i-logo"/></svg>
+        <span dir="ltr" class="brand text-white">Trash<span class="text-eco">Dash</span></span>
+      </div>
+      <p><span data-i="footer"></span> · <span dir="ltr">+961 79 423 951</span> · © <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <!-- Mobile bottom bar -->
+  <div class="md:hidden fixed inset-x-0 bottom-0 z-50 bg-ink/90 backdrop-blur-xl border-t border-white/10 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+    <div class="flex gap-2.5">
+      <a href="#plans" class="btn flex-1 py-3.5 text-sm border border-white/15 bg-white/5" data-i="cta_plans"></a>
+      <a data-wa href="#" class="btn btn-wa flex-[1.6] py-3.5 text-sm">
+        <svg class="w-5 h-5"><use href="#i-wa"/></svg> <span data-i="cta_main"></span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    {
+    // WhatsApp Business number: international format, digits only
+    const WA_NUMBER = '96179423951';
+
+    const T = {
+      ar: {
+        nav_how: 'كيف منشتغل', nav_plans: 'الأسعار', nav_faq: 'أسئلة',
+        cta_short: 'اشترك', cta_main: 'اشترك عالواتساب', cta_plans: 'شوف الأسعار',
+        badge: 'هلّق بالشويفات',
+        h1a: 'حطّ الكيس عالباب،', h1b: 'والباقي علينا.',
+        lead: 'منلمّ الكياس من قدّام باب الشقة، 6 أيام بالجمعة بعد الساعة 6 المسا، ومننظّف ومنغسل الدرج مرّتين بالشهر. 20$ بالشهر للشقة، وأوّل جمعة ببلاش.',
+        chip1: '6 أيام بالجمعة، بعد 6 المسا', chip2: 'غسيل الدرج مرّتين بالشهر', chip3: 'كاش أو Whish أو OMT',
+        bubble1: 'منمرق بعد الساعة 6 المسا', bubble2: 'حطّ الكيس قدّام الباب 👋', clean: 'نظيف ✨',
+        scene_aria: 'رسم متحرّك: موتو TrashDash بيوقف قدّام البناية، الشوفير بيحطّ الكياس بالصندوق، والرصيف بيضلّ نظيف.',
+        how_kicker: 'كيف منشتغل', how_h2: '3 خطوات، وبلا درج.', how_sub: 'ما في داعي تنزل الكيس كل يوم.',
+        s1_h: 'ابعتلنا عالواتساب', s1_p: 'ابعت كلمة Trash، ومنتعرّف عالبناية والطابق.',
+        s2_h: 'حطّ الكيس قدّام الباب', s2_p: 'منمرق كل يوم بعد الساعة 6 المسا، 6 أيام بالجمعة.',
+        s3_h: 'نحنا منلمّ، وإنتو ارتاحوا', s3_p: 'ومنغسل الدرج مرّتين بالشهر. بلا ريحة وبلا كياس عالدرج.',
+        plans_kicker: 'الأسعار', plans_h2: 'اشتراك واحد، وسعر واضح.', plans_sub: 'بالدولار، وبتشترك برسالة واتساب وحدة.',
+        free_week: 'أوّل جمعة ببلاش', main_h: 'اشتراك Trash pickup', main_sub: 'للشقة الوحدة', per_month: 'بالشهر',
+        m1: 'لمّ الكياس من قدّام باب الشقة', m2: '6 أيام بالجمعة، بعد الساعة 6 المسا', m3: 'تنظيف وغسيل الدرج مرّتين بالشهر', m4: 'يعني أقل من دولار باليوم',
+        x1_h: 'شيل أغراض قديمة', x1_p: 'كراتين، كرسي، طاولة صغيرة… ابعتلنا صورة ومنعطيك السعر.',
+        x2_h: 'غسيل الدرج لمرّة وحدة', x2_p: 'للبناية كلّها، قبل عيد أو عزيمة أو بعد ورشة.',
+        x3_h: 'اشتراك البناية كلّها', x3_p: 'سعر خاص إذا كل البناية اشتركت. قلّنا كم شقة في.',
+        ask_price: 'اسأل عن السعر ←', pay: 'الدفع كاش للشوفير، أو عبر Whish أو OMT',
+        area_kicker: 'وين منشتغل', area_h2: 'هلّق بالشويفات.', area_p: 'عم نكبر بناية ببناية. إذا منطقتك مش عنّا بعد، ابعتلنا ومنخبّرك أوّل ما نوصل.',
+        area_cta: 'خبّروني لمّا توصلوا', area_name: 'الشويفات', area_hours: 'كل يوم بعد الساعة 6 المسا، 6 أيام بالجمعة',
+        faq_h2: 'أسئلة بتوصلنا كتير',
+        faq: [
+          ['قدّيش الاشتراك؟', '20$ بالشهر للشقة، ومعو غسيل الدرج مرّتين بالشهر. وأوّل جمعة ببلاش لتجرّبوا.'],
+          ['إيمتى بتمرقوا؟', 'كل يوم بعد الساعة 6 المسا، 6 أيام بالجمعة. حطّوا الكيس قدّام الباب قبل الساعة 6.'],
+          ['إذا نسيت حطّ الكيس؟', 'ولا يهمّك، منمرق بكرا بعد الساعة 6 المسا.'],
+          ['كيف بدفع؟', 'كاش للشوفير، أو عبر Whish أو OMT. منبعتلكن تذكير أوّل كل شهر.'],
+          ['بتشتغلوا برّا الشويفات؟', 'هلّق بالشويفات بس. ابعتلنا منطقتك ومنخبّرك أوّل ما نوصل.'],
+        ],
+        final_h2: 'جاهز تنسى الكيس عالدرج؟', final_p: 'رسالة واتساب وحدة، والباقي علينا.', or_call: 'أو اتصل:',
+        footer: 'TrashDash · الشويفات، لبنان',
+        lang_btn: 'English', title: 'TrashDash الشويفات | Trash pickup من باب البيت، 20$ بالشهر',
+        msg_default: 'Trash - website', msg_plan: 'Trash - website: بدي اشترك بالاشتراك الشهري (20$). البناية والطابق: ',
+        msg_junk: 'Trash - website: بدي شيل أغراض قديمة. رح ابعتلكن صورة.', msg_stairs: 'Trash - website: بدي غسيل درج لمرّة وحدة. عدد الطوابق: ',
+        msg_building: 'Trash - website: بدي اشتراك للبناية كلّها. عدد الشقق: ', msg_area: 'Trash - website: خبّروني لمّا توصلوا لمنطقتي: ',
+      },
+      en: {
+        nav_how: 'How it works', nav_plans: 'Prices', nav_faq: 'FAQ',
+        cta_short: 'Subscribe', cta_main: 'Subscribe on WhatsApp', cta_plans: 'See prices',
+        badge: 'Now in Choueifat',
+        h1a: 'Your Trash,', h1b: 'Gone in a Dash.',
+        lead: 'We pick up your bags from your door 6 days a week after 6 pm, and clean and wash the building stairs twice a month. $20 a month per apartment, and the first week is free.',
+        chip1: '6 days a week, after 6 pm', chip2: 'Stairs washed twice a month', chip3: 'Cash · Whish · OMT',
+        bubble1: 'We come by after 6 pm', bubble2: 'Leave your bag at the door 👋', clean: 'Spotless! ✨',
+        scene_aria: 'Animation: a TrashDash moto pulls up to an apartment building, the driver tosses the bags into the cargo bed, and the sidewalk stays clean.',
+        how_kicker: 'How it works', how_h2: 'Three steps. Zero stairs.', how_sub: 'No more carrying the bag down every day.',
+        s1_h: 'Message us on WhatsApp', s1_p: 'Send the word Trash, and tell us your building and floor.',
+        s2_h: 'Leave the bag at your door', s2_p: 'We come by every day after 6 pm, 6 days a week.',
+        s3_h: 'We pick it up. You relax.', s3_p: 'And we wash the stairs twice a month. No smell, no bags on the stairs.',
+        plans_kicker: 'Prices', plans_h2: 'One plan. One clear price.', plans_sub: 'In US dollars. Subscribe with a single WhatsApp message.',
+        free_week: 'First week free', main_h: 'Trash pickup subscription', main_sub: 'Per apartment', per_month: '/month',
+        m1: 'Bags picked up from your door', m2: '6 days a week, after 6 pm', m3: 'Stairs cleaned and washed twice a month', m4: 'Less than a dollar a day',
+        x1_h: 'Old item removal', x1_p: 'Boxes, a chair, a small table… send us a photo and we’ll give you a price.',
+        x2_h: 'One-time stairs wash', x2_p: 'For the whole building, before a holiday, a gathering or after works.',
+        x3_h: 'Whole-building plan', x3_p: 'A special price when the whole building subscribes. Tell us how many apartments.',
+        ask_price: 'Ask for a price →', pay: 'Pay cash to the driver, or by Whish or OMT',
+        area_kicker: 'Where we work', area_h2: 'Now in Choueifat.', area_p: 'We are growing building by building. If we don’t cover your area yet, message us and we’ll let you know when we arrive.',
+        area_cta: 'Tell me when you arrive', area_name: 'Choueifat', area_hours: 'Every day after 6 pm, 6 days a week',
+        faq_h2: 'Questions we get a lot',
+        faq: [
+          ['How much is it?', '$20 a month per apartment, including the stairs wash twice a month. The first week is free so you can try it.'],
+          ['When do you come?', 'Every day after 6 pm, 6 days a week. Leave the bag at your door before 6.'],
+          ['What if I forget the bag?', 'No problem, we’ll come by tomorrow after 6 pm.'],
+          ['How do I pay?', 'Cash to the driver, or by Whish or OMT. We send a reminder at the start of each month.'],
+          ['Do you work outside Choueifat?', 'Only Choueifat for now. Send us your area and we’ll tell you when we get there.'],
+        ],
+        final_h2: 'Ready to forget about the bag on the stairs?', final_p: 'One WhatsApp message. We handle the rest.', or_call: 'Or call:',
+        footer: 'TrashDash · Choueifat, Lebanon',
+        lang_btn: 'عربي', title: 'TrashDash Choueifat | Doorstep trash pickup, $20 a month',
+        msg_default: 'Trash - website', msg_plan: 'Trash - website: I want the monthly subscription ($20). Building and floor: ',
+        msg_junk: 'Trash - website: I want old items removed. I’ll send a photo.', msg_stairs: 'Trash - website: I want a one-time stairs wash. Number of floors: ',
+        msg_building: 'Trash - website: I want a whole-building plan. Number of apartments: ', msg_area: 'Trash - website: Let me know when you reach my area: ',
+      },
+    };
+
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
+    const waLink = (msg) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+    function apply(lang) {
+      const t = T[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.title = t.title;
+      document.querySelectorAll('[data-i]').forEach((el) => { el.textContent = t[el.dataset.i] ?? ''; });
+      document.querySelectorAll('[data-i-aria]').forEach((el) => el.setAttribute('aria-label', t[el.dataset.iAria]));
+      document.getElementById('lang').textContent = t.lang_btn;
+      document.getElementById('faqList').innerHTML = t.faq.map(([q, a]) =>
+        `<details class="group py-5"><summary class="flex cursor-pointer items-center justify-between gap-4 text-lg font-bold list-none">${esc(q)}<span class="text-2xl text-eco-dark transition group-open:rotate-45" aria-hidden="true">+</span></summary><p class="mt-3 text-neutral-600">${esc(a)}</p></details>`).join('');
+      document.querySelectorAll('[data-wa]').forEach((el) => {
+        const key = el.dataset.msg ? 'msg_' + el.dataset.msg : 'msg_default';
+        el.href = waLink(t[key]);
+        el.target = '_blank';
+        el.rel = 'noopener';
+      });
+      try { localStorage.setItem('td_lang', lang); } catch (e) {}
+    }
+
+    let lang = 'ar';
+    try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('td_lang') || 'ar'; } catch (e) {}
+    if (!T[lang]) lang = 'ar';
+    apply(lang);
+    document.getElementById('lang').addEventListener('click', () => apply(document.documentElement.lang === 'ar' ? 'en' : 'ar'));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    }
+  </script>
+</body>
+</html>
